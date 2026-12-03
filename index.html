@@ -76,30 +76,37 @@
     .page.active { display: block; }
 
     /* ── SECTION TITLE ── */
-    .sec { font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); margin: 28px 0 12px; }
+    .sec { font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); margin: 28px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
     /* ── CARD ── */
     .card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,.05); padding: 20px 22px; }
 
     /* ── BUTTON ── */
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border: none; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border: none; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s; text-decoration: none; }
     .btn-primary  { background: var(--primary); color: #fff; }
     .btn-primary:hover  { background: var(--primary-d); box-shadow: 0 4px 12px rgba(26,86,219,.35); transform: translateY(-1px); }
     .btn-success  { background: #dcfce7; color: #166534; }
     .btn-success:hover  { background: #bbf7d0; }
+    .btn-wa       { background: #16a34a; color: #fff; }
+    .btn-wa:hover       { background: #15803d; box-shadow: 0 4px 12px rgba(22,163,74,.3); transform: translateY(-1px); }
+    .btn-sheet    { background: #0f766e; color: #fff; }
+    .btn-sheet:hover    { background: #115e59; box-shadow: 0 4px 12px rgba(15,118,110,.3); transform: translateY(-1px); }
+    .btn-amber    { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .btn-amber:hover    { background: #fde68a; }
     .btn-danger   { background: #fee2e2; color: #991b1b; }
     .btn-danger:hover   { background: #fecaca; }
     .btn-ghost    { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
     .btn-ghost:hover    { background: var(--bg); color: var(--text); }
-    .btn-sm { padding: 5px 12px; font-size: 12px; }
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
 
     /* ── FORM ── */
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px,1fr)); gap: 14px; }
     .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
     .fg input, .fg select, .fg textarea {
       width: 100%; padding: 9px 12px; border: 1.5px solid var(--border);
-      border-radius: 9px; font-size: 14px; outline: none; transition: border-color .2s; background: #fff;
+      border-radius: 9px; font-size: 14px; outline: none; transition: border-color .2s; background: #fff; font-family: inherit;
     }
     .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--primary); }
     .fg small { font-size: 11px; color: var(--muted); margin-top: 3px; display: block; }
@@ -113,31 +120,47 @@
     /* ── MODAL ── */
     .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
     .modal-overlay.open { display: flex; }
-    .modal { background: #fff; border-radius: var(--radius); padding: 26px; width: min(480px, 100%); box-shadow: 0 24px 64px rgba(0,0,0,.25); max-height: 90vh; overflow-y: auto; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .modal { background: #fff; border-radius: var(--radius); padding: 24px; width: min(520px, 100%); box-shadow: 0 24px 64px rgba(0,0,0,.25); max-height: 92vh; overflow-y: auto; }
+    .modal.modal-lg { width: min(760px, 100%); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
     .modal-header h3 { font-size: 17px; font-weight: 800; }
-    .modal-close { cursor: pointer; font-size: 20px; color: var(--muted); background: none; border: none; line-height: 1; }
+    .modal-close { cursor: pointer; font-size: 20px; color: var(--muted); background: none; border: none; line-height: 1; padding: 4px; }
     .modal-close:hover { color: var(--text); }
-    .modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+    .modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap; }
+
+    /* ── TOAST ── */
+    #toastContainer { position: fixed; bottom: 20px; right: 20px; z-index: 500; display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 32px)); }
+    .toast {
+      background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,.22); display: flex; align-items: center; gap: 8px;
+      animation: slideUp .2s ease-out;
+    }
+    .toast.success { background: #065f46; }
+    .toast.warn    { background: #92400e; }
+    .toast.error   { background: #991b1b; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
     /* ════════════════════════════════════════
        DASHBOARD — PO CARDS GRID
     ════════════════════════════════════════ */
     .dashboard-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .dashboard-top h2 { font-size: 20px; font-weight: 800; }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     /* Summary KPI row */
     .summary-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; margin-bottom: 6px; }
     .sum-kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
     .sum-kpi label { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
     .sum-kpi .val  { font-size: 26px; font-weight: 900; margin-top: 2px; }
-    .sum-kpi.blue  .val { color: #1a56db; }
-    .sum-kpi.green .val { color: #057a55; }
-    .sum-kpi.red   .val { color: #c81e1e; }
+    .sum-kpi.blue   .val { color: #1a56db; }
+    .sum-kpi.green  .val { color: #057a55; }
+    .sum-kpi.red    .val { color: #c81e1e; }
     .sum-kpi.purple .val { color: #6d28d9; }
+    .sum-kpi.amber  .val { color: #b45309; }
+    .sum-kpi.teal   .val { color: #0f766e; }
 
     /* PO Cards */
-    .po-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .po-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; }
 
     .po-card {
       background: var(--card); border: 1px solid var(--border);
@@ -146,7 +169,7 @@
     }
     .po-card:hover { box-shadow: 0 8px 24px rgba(26,86,219,.15); transform: translateY(-2px); border-color: #93c5fd; }
     .po-card-top { padding: 16px 18px 12px; }
-    .po-card-head { display: flex; justify-content: space-between; align-items: flex-start; }
+    .po-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .po-name { font-size: 15px; font-weight: 800; color: var(--text); }
     .po-product { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .po-status-badge { padding: 3px 10px; border-radius: 100px; font-size: 10px; font-weight: 800; letter-spacing: .5px; flex-shrink: 0; }
@@ -154,17 +177,18 @@
     .po-status-badge.done     { background: #dcfce7; color: #166534; }
     .po-status-badge.critical { background: #fef3c7; color: #92400e; }
 
-    .po-stats { display: flex; gap: 16px; margin-top: 10px; }
+    .po-stats { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
     .po-stat label { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
-    .po-stat .n { font-size: 20px; font-weight: 900; }
-    .po-stat.green .n { color: #057a55; }
-    .po-stat.red   .n { color: #c81e1e; }
+    .po-stat .n { font-size: 19px; font-weight: 900; }
+    .po-stat.green .n  { color: #057a55; }
+    .po-stat.red .n    { color: #c81e1e; }
     .po-stat.purple .n { color: #6d28d9; }
+    .po-stat.amber .n  { color: #b45309; }
 
     /* Progress bar inside card */
     .po-card-bar { height: 6px; background: #e2e8f0; }
     .po-card-bar-fill { height: 100%; background: linear-gradient(90deg, #1a56db, #10b981); transition: width .6s; }
-    .po-card-bottom { padding: 10px 18px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .po-card-bottom { padding: 10px 18px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .po-pct { font-size: 12px; font-weight: 800; color: var(--primary); }
     .po-est { font-size: 11px; color: var(--muted); }
 
@@ -176,13 +200,12 @@
        DETAIL PAGE
     ════════════════════════════════════════ */
     .detail-nav { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-    .detail-nav h2 { font-size: 20px; font-weight: 800; }
-    .detail-nav .po-meta { font-size: 13px; color: var(--muted); }
-    .breadcrumb { font-size: 12px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 4px; }
+    .detail-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .breadcrumb { font-size: 12px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 4px; font-weight: 700; }
     .breadcrumb:hover { color: var(--primary); }
 
     /* KPI Grid */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px,1fr)); gap: 12px; margin-bottom: 14px; }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
     .kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; border-radius:12px 12px 0 0; }
     .kpi.blue::before   { background: #3b82f6; }
@@ -190,14 +213,18 @@
     .kpi.red::before    { background: #ef4444; }
     .kpi.orange::before { background: #f59e0b; }
     .kpi.purple::before { background: #8b5cf6; }
+    .kpi.rose::before   { background: #e11d48; }
+    .kpi.teal::before   { background: #0d9488; }
     .kpi label { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-    .kpi .val  { font-size: 30px; font-weight: 900; margin-top: 3px; line-height: 1; }
-    .kpi .sub  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kpi .val  { font-size: 28px; font-weight: 900; margin-top: 3px; line-height: 1; }
+    .kpi .sub  { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .kpi.blue   .val { color: #1a56db; }
     .kpi.green  .val { color: #057a55; }
     .kpi.red    .val { color: #c81e1e; }
     .kpi.orange .val { color: #92400e; }
     .kpi.purple .val { color: #6d28d9; }
+    .kpi.rose   .val { color: #be123c; }
+    .kpi.teal   .val { color: #0f766e; }
 
     /* Progress */
     .prog-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 7px; }
@@ -223,12 +250,13 @@
     tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
     tbody tr:last-child { border-bottom: none; }
     tbody tr:hover { background: #f8fafc; }
-    tbody td { padding: 9px 12px; }
+    tbody td { padding: 9px 12px; vertical-align: middle; }
     .badge { display: inline-block; padding: 2px 9px; border-radius: 100px; font-size: 10px; font-weight: 800; }
     .badge-blue   { background: #dbeafe; color: #1e40af; }
     .badge-green  { background: #dcfce7; color: #166534; }
     .badge-orange { background: #fef3c7; color: #92400e; }
     .badge-slate  { background: #e2e8f0; color: #475569; }
+    .badge-red    { background: #fee2e2; color: #991b1b; }
 
     /* Confirm modal */
     .confirm-box { text-align: center; }
@@ -236,11 +264,71 @@
     .confirm-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
     .confirm-box p { font-size: 13px; color: var(--muted); }
 
-    @media (max-width: 600px) {
-      .est-grid { grid-template-columns: 1fr; }
-      .kpi .val  { font-size: 24px; }
-      .po-stats  { flex-wrap: wrap; gap: 10px; }
+    /* Quick helper chips */
+    .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .chip-btn {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
+    .chip-btn:hover { background: #e2e8f0; }
+    .chip-btn.danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .chip-btn.danger:hover { background: #fee2e2; }
+
+    /* Spreadsheet modal tabs / boxes */
+    .sheet-box { border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; margin-bottom: 12px; background: #f8fafc; }
+    .sheet-box h4 { font-size: 13px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .sheet-box p { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+    .code-box {
+      background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px;
+      max-height: 190px; overflow: auto; white-space: pre; line-height: 1.45; margin-top: 10px;
+    }
+
+    /* ── SURAT JALAN PRINT DOCUMENT ── */
+    .sj-paper {
+      border: 1.5px solid #0f172a; padding: 24px 26px; background: #fff; color: #0f172a;
+      border-radius: 4px; font-size: 13px;
+    }
+    .sj-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 14px; margin-bottom: 16px; gap: 16px; }
+    .sj-company h2 { font-size: 16px; font-weight: 900; letter-spacing: .3px; }
+    .sj-company p  { font-size: 12px; color: #475569; margin-top: 2px; }
+    .sj-doc-title { text-align: right; }
+    .sj-doc-title .title { font-size: 20px; font-weight: 900; letter-spacing: 1px; color: #1e40af; }
+    .sj-doc-title .num   { font-size: 13px; font-weight: 700; margin-top: 3px; }
+    .sj-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-bottom: 16px; font-size: 12.5px; }
+    .sj-meta-row { display: flex; gap: 8px; margin-bottom: 4px; }
+    .sj-meta-row span:first-child { min-width: 108px; color: #475569; font-weight: 600; }
+    .sj-table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; }
+    .sj-table th, .sj-table td { border: 1px solid #334155; padding: 8px 10px; font-size: 12.5px; }
+    .sj-table th { background: #f1f5f9; text-align: left; font-weight: 800; text-transform: uppercase; font-size: 11px; }
+    .sj-note { border: 1px dashed #94a3b8; padding: 9px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 24px; background: #f8fafc; }
+    .sj-signs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center; margin-top: 20px; }
+    .sj-sign-box { font-size: 12px; }
+    .sj-sign-line { margin-top: 54px; border-top: 1px solid #334155; padding-top: 5px; font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .est-grid, .sj-meta-grid, .sj-signs { grid-template-columns: 1fr; }
+      .kpi .val  { font-size: 23px; }
+      .po-stats  { flex-wrap: wrap; gap: 10px; }
+      .sj-head { flex-direction: column; }
+      .sj-doc-title { text-align: left; }
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #modalSjPreview, #modalSjPreview * { visibility: visible !important; }
+      #modalSjPreview {
+        position: absolute !important; inset: 0 !important;
+        background: #fff !important; padding: 0 !important; display: block !important;
+      }
+      #modalSjPreview .modal {
+        box-shadow: none !important; width: 100% !important; max-width: 100% !important;
+        padding: 0 !important; max-height: none !important; overflow: visible !important;
+      }
+      .no-print { display: none !important; }
+      .sj-paper { border: 1.5px solid #000; }
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
   </style>
@@ -253,13 +341,16 @@
   <p style="color:#64748b;font-size:14px;">Menghubungkan ke database…</p>
 </div>
 
+<!-- TOASTS -->
+<div id="toastContainer"></div>
+
 <!-- HEADER -->
 <header>
   <div class="header-inner">
     <div class="brand-block">
       <div class="brand">📦 Assembly Tracker</div>
       <h1>Kanindo Makmur Jaya 2 – Gedung C</h1>
-      <div class="sub">Assembly · Multi-PO Dashboard</div>
+      <div class="sub">Assembly · Multi-PO Dashboard · Finish Goods & Surat Jalan</div>
     </div>
     <div class="header-right">
       <div class="header-top-pills">
@@ -288,14 +379,19 @@
       <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:4px;">Overview</div>
       <h2>Semua Purchase Order</h2>
     </div>
-    <button class="btn btn-primary admin-only" onclick="openAddPoModal()">＋ Tambah PO Baru</button>
+    <div class="toolbar-actions">
+      <button class="btn btn-wa btn-sm" onclick="openWaModal('dashboard')">📲 Report WhatsApp</button>
+      <button class="btn btn-sheet btn-sm" onclick="openSpreadsheetModal()">📊 Spreadsheet & Sync</button>
+      <button class="btn btn-amber btn-sm" onclick="openAllSjModal()">📄 Daftar Surat Jalan</button>
+      <button class="btn btn-primary btn-sm admin-only" onclick="openAddPoModal()">＋ Tambah PO Baru</button>
+    </div>
   </div>
 
   <!-- Summary KPI -->
   <div class="sec">📊 Ringkasan Semua PO</div>
   <div class="summary-row">
     <div class="sum-kpi blue">
-      <label>Total PO Aktif</label>
+      <label>Total PO</label>
       <div class="val" id="sumTotal">–</div>
     </div>
     <div class="sum-kpi green">
@@ -307,13 +403,23 @@
       <div class="val" id="sumKurang">–</div>
     </div>
     <div class="sum-kpi purple">
-      <label>Total Dikirim FG</label>
+      <label>Total Masuk FG</label>
       <div class="val" id="sumFG">–</div>
+    </div>
+    <div class="sum-kpi amber">
+      <label>Keluar FG (SJ)</label>
+      <div class="val" id="sumFGOut">–</div>
+    </div>
+    <div class="sum-kpi teal">
+      <label>Stok FG Tersedia</label>
+      <div class="val" id="sumFGStock">–</div>
     </div>
   </div>
 
   <!-- PO Grid -->
-  <div class="sec">🗂️ Daftar PO</div>
+  <div class="sec">
+    <span>🗂️ Daftar PO</span>
+  </div>
   <div class="po-grid" id="poGrid">
     <div class="empty-state">
       <div class="icon">📋</div>
@@ -335,9 +441,12 @@
       <div id="detailPoName" style="font-size:18px;font-weight:800;"></div>
       <div id="detailPoMeta" style="font-size:12px;color:var(--muted);margin-top:1px;"></div>
     </div>
-    <div class="admin-only" style="margin-left:auto;display:flex;gap:8px;">
-      <button class="btn btn-ghost btn-sm" onclick="openEditPoModal()">✏️ Edit PO</button>
-      <button class="btn btn-danger btn-sm" onclick="confirmDeletePo()">🗑 Hapus PO</button>
+    <div class="detail-actions">
+      <button class="btn btn-wa btn-sm" onclick="openWaModal('detail')">📲 Report WA</button>
+      <button class="btn btn-sheet btn-sm" onclick="openSpreadsheetModal()">📊 Spreadsheet</button>
+      <button class="btn btn-amber btn-sm admin-only" onclick="openCreateSjModal({ qty: 1 })">🚚 Keluar FG (-1) / SJ</button>
+      <button class="btn btn-ghost btn-sm admin-only" onclick="openEditPoModal()">✏️ Edit PO</button>
+      <button class="btn btn-danger btn-sm admin-only" onclick="confirmDeletePo()">🗑 Hapus PO</button>
     </div>
   </div>
 
@@ -350,11 +459,13 @@
   <!-- KPI -->
   <div class="sec">📊 Ringkasan PO Ini</div>
   <div class="kpi-grid">
-    <div class="kpi blue">  <label>Target PO</label>  <div class="val" id="dKpiPO">–</div>   <div class="sub">Total unit</div> </div>
-    <div class="kpi green"> <label>Selesai</label>     <div class="val" id="dKpiDone">–</div> <div class="sub">Unit terakit</div> </div>
-    <div class="kpi red">   <label>Kekurangan</label>  <div class="val" id="dKpiLeft">–</div> <div class="sub">Sisa target</div> </div>
-    <div class="kpi purple"><label>Dikirim FG</label>  <div class="val" id="dKpiFG">–</div>   <div class="sub">Finish Goods</div></div>
-    <div class="kpi orange"><label>Belum FG</label>    <div class="val" id="dKpiBelum">–</div><div class="sub">Di assembly</div> </div>
+    <div class="kpi blue">  <label>Target PO</label>     <div class="val" id="dKpiPO">–</div>      <div class="sub">Total unit</div> </div>
+    <div class="kpi green"> <label>Selesai</label>       <div class="val" id="dKpiDone">–</div>    <div class="sub">Unit terakit</div> </div>
+    <div class="kpi red">   <label>Kekurangan</label>    <div class="val" id="dKpiLeft">–</div>    <div class="sub">Sisa target</div> </div>
+    <div class="kpi purple"><label>Masuk FG</label>      <div class="val" id="dKpiFG">–</div>      <div class="sub">Dari assembly</div></div>
+    <div class="kpi rose">  <label>Keluar FG</label>     <div class="val" id="dKpiFGOut">–</div>   <div class="sub">Sudah Surat Jalan</div></div>
+    <div class="kpi teal">  <label>Stok FG</label>       <div class="val" id="dKpiFGStock">–</div> <div class="sub">Tersedia di FG</div></div>
+    <div class="kpi orange"><label>Belum FG</label>      <div class="val" id="dKpiBelum">–</div>   <div class="sub">Di assembly</div> </div>
   </div>
 
   <!-- Progress -->
@@ -382,7 +493,7 @@
   </div>
 
   <!-- Input Harian (HANYA ADMIN) -->
-  <div class="sec admin-only">➕ Input Output Harian</div>
+  <div class="sec admin-only">➕ Input Output Harian & Keluar/Masuk FG</div>
   <div class="card admin-only">
     <div class="form-grid">
       <div class="fg">
@@ -404,9 +515,13 @@
         <small>Unit selesai dirakit</small>
       </div>
       <div class="fg">
-        <label>Dikirim ke FG</label>
-        <input type="number" id="logFG" min="0" placeholder="Contoh: 20" />
-        <small>Unit ke Finish Goods</small>
+        <label>Mutasi FG (+ Masuk / - Keluar)</label>
+        <input type="number" id="logFG" placeholder="Contoh: 20 atau -1" />
+        <small>Positif: masuk FG · Negatif (-1): keluar FG</small>
+        <div class="quick-chips">
+          <button type="button" class="chip-btn danger" onclick="setQuickFgOut(-1)">-1 Keluar FG</button>
+          <button type="button" class="chip-btn danger" onclick="setQuickFgOut(-5)">-5 Keluar FG</button>
+        </div>
       </div>
       <div class="fg" style="grid-column: span 2;">
         <label>Catatan</label>
@@ -415,23 +530,43 @@
     </div>
     <div class="btn-row">
       <button class="btn btn-primary" onclick="addLog()">💾 Simpan Log</button>
+      <button class="btn btn-amber" onclick="openCreateSjModal({ qty: 1 })">📄 Buat Surat Jalan Keluar FG</button>
     </div>
   </div>
 
   <!-- Log Table -->
-  <div class="sec">📋 Log Output Harian</div>
+  <div class="sec">📋 Log Output Harian & Mutasi FG</div>
   <div class="card" style="padding:0;">
     <div class="tbl-wrap">
       <table>
         <thead>
           <tr>
             <th>#</th><th>Tanggal</th><th>Shift</th>
-            <th>Output</th><th>Kirim FG</th>
-            <th>Kum. Output</th><th>Kum. FG</th>
-            <th>Catatan</th><th class="admin-only">Aksi</th>
+            <th>Output</th><th>Mutasi FG</th>
+            <th>Kum. Output</th><th>Stok FG</th>
+            <th>Catatan</th><th>Surat Jalan</th><th class="admin-only">Aksi</th>
           </tr>
         </thead>
         <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Daftar Surat Jalan PO ini -->
+  <div class="sec">
+    <span>🚚 Daftar Surat Jalan (Barang Keluar FG)</span>
+    <button class="btn btn-amber btn-xs admin-only" onclick="openCreateSjModal({ qty: 1 })">＋ Buat Surat Jalan</button>
+  </div>
+  <div class="card" style="padding:0;">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No. Surat Jalan</th><th>Tanggal</th><th>Qty Keluar</th>
+            <th>Tujuan / Penerima</th><th>Driver / Plat</th><th>Catatan</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="sjBody"></tbody>
       </table>
     </div>
   </div>
@@ -489,7 +624,7 @@
       <div class="fg">
         <label>FG Terkirim Awal</label>
         <input type="number" id="mpFGBase" min="0" placeholder="0" />
-        <small>Jumlah yang sudah terkirim ke FG sebelum tracking dimulai</small>
+        <small>Jumlah yang sudah masuk FG sebelum tracking dimulai</small>
       </div>
       <div class="fg">
         <label>Tanggal Mulai PO</label>
@@ -499,6 +634,217 @@
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeModalPo()">Batal</button>
       <button class="btn btn-primary" id="modalPoSaveBtn" onclick="savePo()">Simpan PO</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: REPORT WHATSAPP
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalWa">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>📲 Report ke WhatsApp</h3>
+      <button class="modal-close" onclick="closeWaModal()">✕</button>
+    </div>
+    <div class="form-grid" style="margin-bottom:12px;">
+      <div class="fg">
+        <label>Nomor WhatsApp Tujuan (Opsional)</label>
+        <input type="text" id="waPhoneInput" placeholder="Contoh: 081234567890 atau 62812…" />
+        <small>Kosongkan jika ingin memilih kontak/grup langsung di WhatsApp</small>
+      </div>
+      <div class="fg" id="waScopeWrap">
+        <label>Format Laporan</label>
+        <select id="waScopeSelect" onchange="refreshWaPreview()">
+          <option value="all">Semua PO (Lengkap)</option>
+          <option value="active">Hanya PO Aktif</option>
+        </select>
+        <small>Pilih cakupan laporan yang dikirim</small>
+      </div>
+    </div>
+    <div class="fg">
+      <label>Preview & Edit Pesan WhatsApp</label>
+      <textarea id="waTextPreview" rows="13" style="font-size:13px;line-height:1.45;"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeWaModal()">Tutup</button>
+      <button class="btn btn-ghost" onclick="copyWaText()">📋 Salin Teks</button>
+      <button class="btn btn-wa" onclick="sendWaNow()">📲 Buka WhatsApp & Kirim</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: SPREADSHEET & AUTO-SYNC
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalSpreadsheet">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>📊 Salin & Sync Data ke Spreadsheet</h3>
+      <button class="modal-close" onclick="closeSpreadsheetModal()">✕</button>
+    </div>
+
+    <div class="sheet-box">
+      <h4>📋 1. Salin Langsung ke Clipboard (Paste ke Google Sheets / Excel)</h4>
+      <p>Klik salah satu tombol di bawah, lalu buka Google Sheets atau Excel dan tekan <strong>Ctrl+V</strong>. Semua kolom otomatis rapi.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sheet btn-sm" onclick="copySpreadsheetTSV('all')">📋 Salin Semua Data (PO + Log + SJ)</button>
+        <button class="btn btn-ghost btn-sm" onclick="copySpreadsheetTSV('po')">📋 Salin Rekap PO</button>
+        <button class="btn btn-ghost btn-sm" onclick="copySpreadsheetTSV('logs')">📋 Salin Log Harian</button>
+        <button class="btn btn-ghost btn-sm" onclick="copySpreadsheetTSV('sj')">📋 Salin Surat Jalan</button>
+      </div>
+    </div>
+
+    <div class="sheet-box">
+      <h4>⬇️ 2. Download File Spreadsheet</h4>
+      <p>Download file untuk dibuka di Microsoft Excel atau di-import ke Google Sheets (<code>File → Import</code>).</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="downloadExcelXml()">📥 Download Excel (.xls Multi-Sheet)</button>
+        <button class="btn btn-ghost btn-sm" onclick="downloadCsv('po')">📥 CSV Rekap PO</button>
+        <button class="btn btn-ghost btn-sm" onclick="downloadCsv('logs')">📥 CSV Log Harian</button>
+        <button class="btn btn-ghost btn-sm" onclick="downloadCsv('sj')">📥 CSV Surat Jalan</button>
+      </div>
+    </div>
+
+    <div class="sheet-box" style="margin-bottom:0;">
+      <h4>🔄 3. Sinkron Otomatis ke Google Sheets (Apps Script)</h4>
+      <p>Tempelkan URL Web App dari Google Apps Script agar seluruh data PO, Log Harian, dan Surat Jalan tersalin otomatis ke Google Spreadsheet Anda.</p>
+      <div class="form-grid" style="grid-template-columns: 1fr auto; align-items: end; gap: 10px;">
+        <div class="fg">
+          <label>URL Web App Google Apps Script</label>
+          <input type="url" id="gsheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <button class="btn btn-sheet btn-sm admin-only" onclick="saveGsheetSettings()" style="height:39px;">💾 Simpan URL</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:10px;">
+        <label class="admin-only" style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;cursor:pointer;">
+          <input type="checkbox" id="gsheetAutoSync" onchange="saveGsheetSettings()" />
+          Auto-sync setiap ada perubahan data (PO / Log / Surat Jalan)
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="toggleGasGuide()">📖 Lihat Kode Apps Script</button>
+          <button class="btn btn-primary btn-sm" onclick="syncToGoogleSheets(false)">🔄 Sync Sekarang</button>
+        </div>
+      </div>
+      <div id="gsheetStatusText" style="font-size:11.5px;color:var(--muted);margin-top:8px;"></div>
+
+      <div id="gasGuideWrap" style="display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
+        <div style="font-size:12px;line-height:1.55;color:var(--text);">
+          <strong>Cara Setup (1 kali saja):</strong><br>
+          1. Buka Google Sheets Anda → klik menu <strong>Extensions → Apps Script</strong>.<br>
+          2. Hapus kode lama, salin & tempel kode di bawah ini, lalu klik <strong>Save</strong>.<br>
+          3. Klik <strong>Deploy → New deployment</strong> → pilih tipe <strong>Web app</strong>.<br>
+          4. Set <em>Execute as</em>: <strong>Me</strong> dan <em>Who has access</em>: <strong>Anyone</strong> → klik <strong>Deploy</strong>.<br>
+          5. Salin <strong>Web app URL</strong> yang muncul, tempel di kolom URL di atas, lalu klik <strong>Simpan URL</strong>.
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn btn-ghost btn-xs" onclick="copyGasCode()">📋 Salin Kode Apps Script</button>
+        </div>
+        <pre class="code-box" id="gasCodePreview"></pre>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeSpreadsheetModal()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: BUAT SURAT JALAN (BARANG KELUAR FG)
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalCreateSj">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🚚 Buat Surat Jalan – Barang Keluar FG</h3>
+      <button class="modal-close" onclick="closeCreateSjModal()">✕</button>
+    </div>
+    <div class="alert warn" id="sjContextAlert" style="margin-bottom:14px;display:none;">
+      <span>📦</span>
+      <span id="sjContextMsg"></span>
+    </div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="fg" style="grid-column:span 2;">
+        <label>Nomor Surat Jalan <span style="color:#ef4444">*</span></label>
+        <input type="text" id="sjNoInput" placeholder="SJ/KMJ2-C/202612/001" />
+      </div>
+      <div class="fg">
+        <label>Tanggal Keluar <span style="color:#ef4444">*</span></label>
+        <input type="date" id="sjDateInput" />
+      </div>
+      <div class="fg">
+        <label>Jumlah Keluar FG (Unit) <span style="color:#ef4444">*</span></label>
+        <input type="number" id="sjQtyInput" min="1" value="1" />
+        <small>Akan mengurangi stok Finish Goods (-qty)</small>
+      </div>
+      <div class="fg" style="grid-column:span 2;">
+        <label>Kepada / Tujuan / Penerima <span style="color:#ef4444">*</span></label>
+        <input type="text" id="sjRecipientInput" placeholder="Contoh: Gudang Utama / PT ABC / Ekspedisi" />
+      </div>
+      <div class="fg" style="grid-column:span 2;">
+        <label>Alamat Tujuan</label>
+        <input type="text" id="sjAddressInput" placeholder="Opsional…" />
+      </div>
+      <div class="fg">
+        <label>Nama Pengirim / Driver</label>
+        <input type="text" id="sjDriverInput" placeholder="Opsional…" />
+      </div>
+      <div class="fg">
+        <label>No. Kendaraan / Plat</label>
+        <input type="text" id="sjPlateInput" placeholder="Contoh: B 1234 XYZ" />
+      </div>
+      <div class="fg" style="grid-column:span 2;">
+        <label>Keterangan / Catatan Barang</label>
+        <input type="text" id="sjNoteInput" placeholder="Contoh: Pengiriman tahap 1, kondisi baik" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeCreateSjModal()">Batal</button>
+      <button class="btn btn-primary" onclick="saveSuratJalan()">✅ Terbitkan Surat Jalan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: PREVIEW & CETAK SURAT JALAN
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalSjPreview">
+  <div class="modal modal-lg">
+    <div class="modal-header no-print">
+      <h3>📄 Preview Surat Jalan</h3>
+      <button class="modal-close" onclick="closeSjPreviewModal()">✕</button>
+    </div>
+    <div id="sjPaperContainer"></div>
+    <div class="modal-footer no-print sj-actions">
+      <button class="btn btn-ghost" onclick="closeSjPreviewModal()">Tutup</button>
+      <button class="btn btn-wa" onclick="shareCurrentSjToWa()">📲 Kirim Info ke WhatsApp</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: SEMUA SURAT JALAN (DASHBOARD)
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalAllSj">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>📄 Semua Surat Jalan (Barang Keluar FG)</h3>
+      <button class="modal-close" onclick="closeAllSjModal()">✕</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No. Surat Jalan</th><th>Tanggal</th><th>PO</th><th>Produk</th>
+            <th>Qty</th><th>Penerima</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="allSjBody"></tbody>
+      </table>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeAllSjModal()">Tutup</button>
     </div>
   </div>
 </div>
@@ -524,7 +870,7 @@
     <div class="confirm-box">
       <div class="icon">🗑️</div>
       <h3>Hapus Entri Log?</h3>
-      <p>Data log ini akan dihapus permanen.</p>
+      <p id="confirmLogMsg">Data log ini akan dihapus permanen.</p>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeModalConfirmLog()">Batal</button>
@@ -533,11 +879,26 @@
   </div>
 </div>
 
+<!-- MODAL: KONFIRMASI HAPUS SURAT JALAN -->
+<div class="modal-overlay" id="modalConfirmSj">
+  <div class="modal" style="max-width:380px;">
+    <div class="confirm-box">
+      <div class="icon">🗑️</div>
+      <h3>Hapus Surat Jalan?</h3>
+      <p id="confirmSjMsg">Surat Jalan dan log keluar FG terkait akan dihapus permanen.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModalConfirmSj()">Batal</button>
+      <button class="btn btn-danger" id="confirmSjOkBtn">Hapus</button>
+    </div>
+  </div>
+</div>
+
 <script>
 // ================================================================
 //  🔐 KONFIGURASI PIN ADMIN (UBAH PIN DI SINI)
 // ================================================================
-const ADMIN_PIN = "1234"; 
+const ADMIN_PIN = "1234";
 let isAdmin = sessionStorage.getItem('asmTracker_admin') === 'true';
 
 function applyRoleUI() {
@@ -554,7 +915,6 @@ function applyRoleUI() {
     badge.textContent = '👁️ Mode Guest (View Only)';
     btn.textContent = '🔐 Login Admin';
   }
-  // Render ulang untuk menyesuaikan tampilan tabel & tombol
   renderDashboard();
   if (currentPoId && allPos[currentPoId]) renderDetail(currentPoId);
 }
@@ -583,6 +943,7 @@ function verifyAdmin() {
     sessionStorage.setItem('asmTracker_admin', 'true');
     closeModalLogin();
     applyRoleUI();
+    showToast('Berhasil masuk sebagai Admin', 'success');
   } else {
     document.getElementById('loginErrorMsg').style.display = 'block';
     document.getElementById('adminPinInput').select();
@@ -608,8 +969,34 @@ const isConfigured = !firebaseConfig.apiKey.includes("GANTI");
 
 // ── STATE ──
 let allPos = {};
+let appSettings = {
+  gsheetUrl: localStorage.getItem('asmTracker_gsheetUrl') || '',
+  autoSync: localStorage.getItem('asmTracker_gsheetAutoSync') === 'true',
+  waPhone: localStorage.getItem('asmTracker_waPhone') || ''
+};
 let currentPoId = null;
-let db = null, posRef = null;
+let db = null, posRef = null, settingsRef = null;
+let autoSyncTimer = null;
+
+// ── ESCAPE HTML ──
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// ── TOAST ──
+function showToast(msg, type) {
+  const c = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || '');
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.remove(); }, 3200);
+}
 
 // ── INIT FIREBASE ──
 function initFirebase() {
@@ -620,13 +1007,15 @@ function initFirebase() {
   }
   try {
     firebase.initializeApp(firebaseConfig);
-    db     = firebase.database();
-    posRef = db.ref('assemblyTracker/pos');
+    db          = firebase.database();
+    posRef      = db.ref('assemblyTracker/pos');
+    settingsRef = db.ref('assemblyTracker/settings');
 
     posRef.on('value', snap => {
       allPos = snap.val() || {};
       Object.keys(allPos).forEach(id => {
         if (!allPos[id].logs) allPos[id].logs = {};
+        if (!allPos[id].suratJalan) allPos[id].suratJalan = {};
       });
       document.getElementById('loadingOverlay').style.display = 'none';
       setSyncStatus('synced', '🟢 Tersinkron');
@@ -635,6 +1024,18 @@ function initFirebase() {
     }, err => {
       document.getElementById('loadingOverlay').style.display = 'none';
       setSyncStatus('error', '❌ ' + err.message);
+    });
+
+    settingsRef.on('value', snap => {
+      const s = snap.val();
+      if (s) {
+        if (typeof s.gsheetUrl === 'string') appSettings.gsheetUrl = s.gsheetUrl;
+        if (typeof s.autoSync === 'boolean') appSettings.autoSync = s.autoSync;
+        if (typeof s.waPhone === 'string') appSettings.waPhone = s.waPhone;
+        localStorage.setItem('asmTracker_gsheetUrl', appSettings.gsheetUrl);
+        localStorage.setItem('asmTracker_gsheetAutoSync', String(appSettings.autoSync));
+        localStorage.setItem('asmTracker_waPhone', appSettings.waPhone);
+      }
     });
   } catch(e) {
     document.getElementById('loadingOverlay').style.display = 'none';
@@ -646,6 +1047,10 @@ function initFirebase() {
 // ── FALLBACK LOCAL ──
 function fallbackToLocal() {
   try { allPos = JSON.parse(localStorage.getItem('asmTracker_pos') || '{}'); } catch(e) { allPos = {}; }
+  Object.keys(allPos).forEach(id => {
+    if (!allPos[id].logs) allPos[id].logs = {};
+    if (!allPos[id].suratJalan) allPos[id].suratJalan = {};
+  });
   document.getElementById('loadingOverlay').style.display = 'none';
   setSyncStatus('error', '⚠️ Mode lokal (Firebase belum dikonfigurasi)');
   renderDashboard();
@@ -667,23 +1072,34 @@ function setSyncStatus(type, text) {
 function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 
 function getLogs(po) {
-  if (!po.logs) return [];
+  if (!po || !po.logs) return [];
   return Object.entries(po.logs)
     .map(([k,v]) => ({ ...v, key: k }))
-    .sort((a,b) => a.date !== b.date ? a.date.localeCompare(b.date) : a.createdAt - b.createdAt);
+    .sort((a,b) => a.date !== b.date ? a.date.localeCompare(b.date) : (a.createdAt||0) - (b.createdAt||0));
+}
+
+function getSuratJalanList(po) {
+  if (!po || !po.suratJalan) return [];
+  return Object.entries(po.suratJalan)
+    .map(([k,v]) => ({ ...v, id: k }))
+    .sort((a,b) => a.date !== b.date ? b.date.localeCompare(a.date) : (b.createdAt||0) - (a.createdAt||0));
 }
 
 function computePo(po) {
   const logs       = getLogs(po);
+  const sjList     = getSuratJalanList(po);
   const logOut     = logs.reduce((s,l) => s + (l.output||0), 0);
-  const logFG      = logs.reduce((s,l) => s + (l.fg||0), 0);
+  const logFGIn    = logs.reduce((s,l) => s + ((l.fg||0) > 0 ? l.fg : 0), 0);
+  const logFGOut   = logs.reduce((s,l) => s + ((l.fg||0) < 0 ? Math.abs(l.fg) : 0), 0);
   const totalOut   = (po.baseOutput||0) + logOut;
-  const totalFG    = (po.baseFG||0)     + logFG;
+  const totalFG    = (po.baseFG||0)     + logFGIn;  // Total Masuk FG
+  const totalFGOut = logFGOut;                       // Total Keluar FG (-1, dst)
+  const stokFG     = totalFG - totalFGOut;           // Stok tersedia di FG
   const target     = po.target || 0;
   const kurang     = Math.max(0, target - totalOut);
   const belumFG    = Math.max(0, totalOut - totalFG);
   const pct        = target > 0 ? Math.min(100, Math.round(totalOut / target * 100)) : 0;
-  return { totalOut, totalFG, kurang, belumFG, pct, logs };
+  return { totalOut, totalFG, totalFGOut, stokFG, kurang, belumFG, pct, logs, sjList };
 }
 
 function addWorkdays(days) {
@@ -696,6 +1112,19 @@ function fmtDate(d) {
 }
 function fmtShort(d) {
   return d.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+}
+function todayIso() {
+  const now = new Date();
+  const off = now.getTimezoneOffset() * 60000;
+  return new Date(now - off).toISOString().slice(0,10);
+}
+
+function triggerAutoSync() {
+  if (!appSettings.autoSync || !appSettings.gsheetUrl) return;
+  clearTimeout(autoSyncTimer);
+  autoSyncTimer = setTimeout(() => {
+    syncToGoogleSheets(true);
+  }, 900);
 }
 
 // ================================================================
@@ -711,19 +1140,21 @@ function showDashboard() {
 function renderDashboard() {
   const ids = Object.keys(allPos);
 
-  let sumOut=0, sumKurang=0, sumFG=0;
-  let activeCnt = 0;
+  let sumOut=0, sumKurang=0, sumFG=0, sumFGOut=0, sumFGStock=0;
   ids.forEach(id => {
     const c = computePo(allPos[id]);
-    sumOut    += c.totalOut;
-    sumKurang += c.kurang;
-    sumFG     += c.totalFG;
-    if (c.kurang > 0) activeCnt++;
+    sumOut     += c.totalOut;
+    sumKurang  += c.kurang;
+    sumFG      += c.totalFG;
+    sumFGOut   += c.totalFGOut;
+    sumFGStock += c.stokFG;
   });
-  document.getElementById('sumTotal').textContent  = ids.length;
-  document.getElementById('sumOutput').textContent = sumOut;
-  document.getElementById('sumKurang').textContent = sumKurang;
-  document.getElementById('sumFG').textContent     = sumFG;
+  document.getElementById('sumTotal').textContent   = ids.length;
+  document.getElementById('sumOutput').textContent  = sumOut;
+  document.getElementById('sumKurang').textContent  = sumKurang;
+  document.getElementById('sumFG').textContent      = sumFG;
+  document.getElementById('sumFGOut').textContent   = sumFGOut;
+  document.getElementById('sumFGStock').textContent = sumFGStock;
 
   const grid = document.getElementById('poGrid');
   if (ids.length === 0) {
@@ -749,19 +1180,20 @@ function renderDashboard() {
     else if (c.pct < 30) { statusCls = 'critical'; statusTxt = 'AWAL'; }
 
     return `
-    <div class="po-card" onclick="showDetail('${id}')">
+    <div class="po-card" onclick="showDetail('${esc(id)}')">
       <div class="po-card-top">
         <div class="po-card-head">
           <div>
-            <div class="po-name">${po.name}</div>
-            <div class="po-product">${po.product || '–'}</div>
+            <div class="po-name">${esc(po.name)}</div>
+            <div class="po-product">${esc(po.product || '–')}</div>
           </div>
           <div class="po-status-badge ${statusCls}">${statusTxt}</div>
         </div>
         <div class="po-stats">
           <div class="po-stat green"><label>Selesai</label><div class="n">${c.totalOut}</div></div>
           <div class="po-stat red">  <label>Kurang</label> <div class="n">${c.kurang}</div></div>
-          <div class="po-stat purple"><label>FG</label>    <div class="n">${c.totalFG}</div></div>
+          <div class="po-stat purple"><label>Masuk FG</label><div class="n">${c.totalFG}</div></div>
+          <div class="po-stat amber"><label>Keluar FG</label><div class="n">${c.totalFGOut}</div></div>
           <div class="po-stat">      <label>Target</label> <div class="n" style="color:var(--muted)">${po.target}</div></div>
         </div>
       </div>
@@ -769,7 +1201,7 @@ function renderDashboard() {
         <div class="po-card-bar-fill" style="width:${c.pct}%"></div>
       </div>
       <div class="po-card-bottom">
-        <div class="po-pct">${c.pct}% tercapai</div>
+        <div class="po-pct">${c.pct}% tercapai · Stok FG: ${c.stokFG}</div>
         <div class="po-est">${estLabel}</div>
       </div>
     </div>`;
@@ -791,7 +1223,7 @@ function openAddPoModal() {
   document.getElementById('mpTarget').value  = '';
   document.getElementById('mpBase').value    = '';
   document.getElementById('mpFGBase').value  = '';
-  document.getElementById('mpStart').value   = new Date().toISOString().slice(0,10);
+  document.getElementById('mpStart').value   = todayIso();
   document.getElementById('modalPo').classList.add('open');
 }
 
@@ -825,6 +1257,7 @@ function savePo() {
   if (!target) { alert('⚠️ Target PO wajib diisi!'); return; }
 
   const poId = editingPoId || genId();
+  const existing = editingPoId && allPos[editingPoId] ? allPos[editingPoId] : null;
 
   const poData = {
     name, product, target,
@@ -832,9 +1265,11 @@ function savePo() {
     baseFG: fgBase,
     startDate: start,
     updatedAt: Date.now(),
-    logs: (editingPoId && allPos[editingPoId] && allPos[editingPoId].logs) || {}
+    logs: (existing && existing.logs) || {},
+    suratJalan: (existing && existing.suratJalan) || {}
   };
   if (!editingPoId) poData.createdAt = Date.now();
+  else if (existing && existing.createdAt) poData.createdAt = existing.createdAt;
 
   if (isConfigured && posRef) {
     setSyncStatus('connecting', 'Menyimpan…');
@@ -847,6 +1282,8 @@ function savePo() {
 
   closeModalPo();
   if (editingPoId) renderDetail(currentPoId);
+  showToast(editingPoId ? 'PO diperbarui' : 'PO baru ditambahkan', 'success');
+  triggerAutoSync();
 }
 
 // ================================================================
@@ -872,6 +1309,8 @@ function deletePo() {
   }
   closeModalConfirm();
   showDashboard();
+  showToast('PO dihapus', 'warn');
+  triggerAutoSync();
 }
 
 // ================================================================
@@ -881,7 +1320,7 @@ function showDetail(poId) {
   currentPoId = poId;
   document.getElementById('pageDashboard').classList.remove('active');
   document.getElementById('pageDetail').classList.add('active');
-  document.getElementById('logDate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('logDate').value = todayIso();
   renderDetail(poId);
   window.scrollTo(0,0);
 }
@@ -897,11 +1336,13 @@ function renderDetail(poId) {
     'Target: ' + po.target + ' unit' +
     (po.startDate ? ' · Mulai: ' + fmtShort(new Date(po.startDate)) : '');
 
-  document.getElementById('dKpiPO').textContent    = po.target;
-  document.getElementById('dKpiDone').textContent  = c.totalOut;
-  document.getElementById('dKpiLeft').textContent  = c.kurang;
-  document.getElementById('dKpiFG').textContent    = c.totalFG;
-  document.getElementById('dKpiBelum').textContent = c.belumFG;
+  document.getElementById('dKpiPO').textContent      = po.target;
+  document.getElementById('dKpiDone').textContent    = c.totalOut;
+  document.getElementById('dKpiLeft').textContent    = c.kurang;
+  document.getElementById('dKpiFG').textContent      = c.totalFG;
+  document.getElementById('dKpiFGOut').textContent   = c.totalFGOut;
+  document.getElementById('dKpiFGStock').textContent = c.stokFG;
+  document.getElementById('dKpiBelum').textContent   = c.belumFG;
 
   const pctStr = c.pct + '%';
   const pf = document.getElementById('dProgFill');
@@ -912,13 +1353,13 @@ function renderDetail(poId) {
   const msg = document.getElementById('detailAlertMsg');
   if (c.kurang === 0) {
     ab.className = 'alert success';
-    msg.textContent = `🎉 PO ${po.name} SELESAI! Semua ${po.target} unit terakit. Segera kirim ke Finish Goods.`;
+    msg.textContent = `🎉 PO ${po.name} SELESAI! Semua ${po.target} unit terakit. Masuk FG: ${c.totalFG}, Keluar FG: ${c.totalFGOut}, Stok FG: ${c.stokFG}.`;
   } else if (c.pct >= 80) {
     ab.className = 'alert warn';
-    msg.textContent = `⚠️ Hampir selesai! ${c.totalOut}/${po.target} unit (${c.pct}%). Sisa ${c.kurang} unit.`;
+    msg.textContent = `⚠️ Hampir selesai! ${c.totalOut}/${po.target} unit (${c.pct}%). Sisa ${c.kurang} unit. Stok FG saat ini: ${c.stokFG}.`;
   } else {
     ab.className = 'alert info';
-    msg.textContent = `📌 Progress ${c.totalOut} dari ${po.target} unit (${c.pct}%). Kekurangan: ${c.kurang} unit. FG terkirim: ${c.totalFG}.`;
+    msg.textContent = `📌 Progress ${c.totalOut} dari ${po.target} unit (${c.pct}%). Kekurangan: ${c.kurang} unit. Masuk FG: ${c.totalFG}, Keluar FG: ${c.totalFGOut}.`;
   }
 
   if (c.kurang <= 0) {
@@ -935,39 +1376,96 @@ function renderDetail(poId) {
   }
 
   renderLogTable(po, c);
+  renderSjTable(po, c);
 }
 
 function renderLogTable(po, c) {
   const tbody = document.getElementById('logBody');
   const logs  = c.logs;
   if (!logs.length) {
-    const colSpan = isAdmin ? 9 : 8;
+    const colSpan = isAdmin ? 10 : 9;
     tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center;padding:28px;color:var(--muted);">Belum ada log output harian.</td></tr>`;
     return;
   }
   let cumOut = po.baseOutput || 0;
-  let cumFG  = po.baseFG     || 0;
+  let cumFGStock = po.baseFG || 0;
   tbody.innerHTML = logs.map((log, i) => {
-    cumOut += (log.output||0);
-    cumFG  += (log.fg||0);
+    const outVal = log.output || 0;
+    const fgVal  = log.fg || 0;
+    cumOut += outVal;
+    cumFGStock += fgVal;
+
     const sb = log.shift==='Siang' ? 'badge-orange' : log.shift==='Malam' ? 'badge-green' : log.shift==='Full' ? 'badge-slate' : 'badge-blue';
+
+    let fgBadge = `<span>${fgVal}</span>`;
+    if (fgVal < 0) {
+      fgBadge = `<span class="badge badge-red">${fgVal} Keluar</span>`;
+    } else if (fgVal > 0) {
+      fgBadge = `<span class="badge badge-green">+${fgVal} Masuk</span>`;
+    }
+
+    let sjCell = '<span style="color:var(--muted)">–</span>';
+    if (fgVal < 0) {
+      const sj = log.sjId && po.suratJalan && po.suratJalan[log.sjId];
+      if (sj) {
+        sjCell = `<button class="btn btn-amber btn-xs" onclick="openSjPreview('${esc(currentPoId)}','${esc(log.sjId)}')">📄 ${esc(sj.noSj)}</button>`;
+      } else if (isAdmin) {
+        sjCell = `<button class="btn btn-primary btn-xs" onclick="openCreateSjFromLog('${esc(log.key)}')">＋ Buat SJ</button>`;
+      } else {
+        sjCell = `<span class="badge badge-orange">Belum ada SJ</span>`;
+      }
+    }
+
     return `<tr>
       <td>${i+1}</td>
-      <td>${log.date}</td>
-      <td><span class="badge ${sb}">${log.shift}</span></td>
-      <td><strong>${log.output}</strong></td>
-      <td>${log.fg}</td>
+      <td>${esc(log.date)}</td>
+      <td><span class="badge ${sb}">${esc(log.shift)}</span></td>
+      <td><strong>${outVal}</strong></td>
+      <td>${fgBadge}</td>
       <td>${cumOut}</td>
-      <td>${cumFG}</td>
-      <td style="color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${log.note||'–'}</td>
-      <td class="admin-only"><button class="btn btn-danger btn-sm" onclick="openConfirmLog('${log.key}')">🗑</button></td>
+      <td><strong>${cumFGStock}</strong></td>
+      <td style="color:var(--muted);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(log.note||'')}">${esc(log.note||'–')}</td>
+      <td>${sjCell}</td>
+      <td class="admin-only"><button class="btn btn-danger btn-xs" onclick="openConfirmLog('${esc(log.key)}')">🗑</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderSjTable(po, c) {
+  const tbody = document.getElementById('sjBody');
+  const list  = c.sjList;
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted);">Belum ada Surat Jalan untuk PO ini. Jika ada barang keluar (-1) dari Finish Goods, buat Surat Jalan di sini.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(sj => {
+    const driverTxt = [sj.driver, sj.plate].filter(Boolean).join(' · ') || '–';
+    return `<tr>
+      <td><strong>${esc(sj.noSj)}</strong></td>
+      <td>${esc(sj.date)}</td>
+      <td><span class="badge badge-red">-${sj.qty} unit</span></td>
+      <td>${esc(sj.recipient || '–')}</td>
+      <td>${esc(driverTxt)}</td>
+      <td style="color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(sj.note||'')}">${esc(sj.note||'–')}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-primary btn-xs" onclick="openSjPreview('${esc(currentPoId)}','${esc(sj.id)}')">🖨️ Lihat / Cetak</button>
+        <button class="btn btn-danger btn-xs admin-only" onclick="openConfirmDeleteSj('${esc(currentPoId)}','${esc(sj.id)}')">🗑</button>
+      </td>
     </tr>`;
   }).join('');
 }
 
 // ================================================================
-//  ADD LOG
+//  ADD LOG (+ AUTO DETEKSI BARANG KELUAR FG -> SURAT JALAN)
 // ================================================================
+function setQuickFgOut(val) {
+  document.getElementById('logFG').value = val;
+  if (!document.getElementById('logNote').value.trim()) {
+    document.getElementById('logNote').value = 'Barang keluar dari Finish Goods';
+  }
+  document.getElementById('logFG').focus();
+}
+
 function addLog() {
   if (!isAdmin) { alert('⚠️ Akses ditolak! Hanya Admin yang dapat menambah log.'); return; }
   if (!currentPoId) return;
@@ -978,16 +1476,22 @@ function addLog() {
   const note   = document.getElementById('logNote').value.trim();
 
   if (!date) { alert('⚠️ Tanggal wajib diisi!'); return; }
+  if (output === 0 && fg === 0 && !note) {
+    alert('⚠️ Isi minimal Output atau Mutasi FG!');
+    return;
+  }
 
   const entry = { date, shift, output, fg, note, createdAt: Date.now() };
+  let newLogKey = null;
 
   if (isConfigured && posRef) {
     setSyncStatus('connecting', 'Menyimpan…');
-    posRef.child(currentPoId + '/logs').push(entry);
+    const pushedRef = posRef.child(currentPoId + '/logs').push(entry);
+    newLogKey = pushedRef.key;
   } else {
-    const key = genId();
+    newLogKey = genId();
     if (!allPos[currentPoId].logs) allPos[currentPoId].logs = {};
-    allPos[currentPoId].logs[key] = entry;
+    allPos[currentPoId].logs[newLogKey] = entry;
     persistLocal();
     renderDetail(currentPoId);
   }
@@ -995,6 +1499,23 @@ function addLog() {
   document.getElementById('logOutput').value = '';
   document.getElementById('logFG').value     = '';
   document.getElementById('logNote').value   = '';
+
+  showToast('Log harian tersimpan', 'success');
+  triggerAutoSync();
+
+  // Jika ada barang keluar dari Finish Goods (mis. -1), otomatis tawarkan pembuatan Surat Jalan
+  if (fg < 0) {
+    const qtyKeluar = Math.abs(fg);
+    setTimeout(() => {
+      openCreateSjModal({
+        qty: qtyKeluar,
+        date: date,
+        logKey: newLogKey,
+        note: note,
+        fromNegativeLog: true
+      });
+    }, 150);
+  }
 }
 
 // ================================================================
@@ -1004,6 +1525,12 @@ let pendingDeleteLogKey = null;
 function openConfirmLog(key) {
   if (!isAdmin) return;
   pendingDeleteLogKey = key;
+  const po = allPos[currentPoId];
+  const log = po && po.logs && po.logs[key];
+  const hasSj = log && log.sjId && po.suratJalan && po.suratJalan[log.sjId];
+  document.getElementById('confirmLogMsg').textContent = hasSj
+    ? 'Data log ini dan Surat Jalan yang terhubung dengannya akan dihapus permanen.'
+    : 'Data log ini akan dihapus permanen.';
   document.getElementById('modalConfirmLog').classList.add('open');
   document.getElementById('confirmLogOkBtn').onclick = doDeleteLog;
 }
@@ -1013,15 +1540,832 @@ function closeModalConfirmLog() {
 }
 function doDeleteLog() {
   if (!isAdmin || !currentPoId || !pendingDeleteLogKey) return;
+  const po = allPos[currentPoId];
+  const log = po && po.logs && po.logs[pendingDeleteLogKey];
+  const linkedSjId = log && log.sjId;
+
   if (isConfigured && posRef) {
     setSyncStatus('connecting', 'Menghapus…');
     posRef.child(currentPoId + '/logs/' + pendingDeleteLogKey).remove();
+    if (linkedSjId) posRef.child(currentPoId + '/suratJalan/' + linkedSjId).remove();
   } else {
     delete allPos[currentPoId].logs[pendingDeleteLogKey];
+    if (linkedSjId && allPos[currentPoId].suratJalan) {
+      delete allPos[currentPoId].suratJalan[linkedSjId];
+    }
     persistLocal();
     renderDetail(currentPoId);
   }
   closeModalConfirmLog();
+  showToast('Log dihapus', 'warn');
+  triggerAutoSync();
+}
+
+// ================================================================
+//  SURAT JALAN (BARANG KELUAR FG)
+// ================================================================
+let sjDraftMeta = { poId: null, logKey: null, fromNegativeLog: false };
+let previewSjCtx = { poId: null, sjId: null };
+
+function generateNextSjNumber(dateStr) {
+  const ym = (dateStr || todayIso()).slice(0,7).replace('-', '');
+  let count = 0;
+  Object.values(allPos).forEach(po => {
+    if (!po.suratJalan) return;
+    Object.values(po.suratJalan).forEach(sj => {
+      if ((sj.date || '').slice(0,7).replace('-', '') === ym) count++;
+    });
+  });
+  const seq = String(count + 1).padStart(3, '0');
+  return `SJ/KMJ2-C/${ym}/${seq}`;
+}
+
+function openCreateSjFromLog(logKey) {
+  if (!isAdmin || !currentPoId || !allPos[currentPoId]) return;
+  const log = allPos[currentPoId].logs && allPos[currentPoId].logs[logKey];
+  if (!log) return;
+  openCreateSjModal({
+    poId: currentPoId,
+    qty: Math.abs(log.fg || 1),
+    date: log.date || todayIso(),
+    logKey: logKey,
+    note: log.note || ''
+  });
+}
+
+function openCreateSjModal(opts) {
+  if (!isAdmin) return;
+  const poId = (opts && opts.poId) || currentPoId;
+  if (!poId || !allPos[poId]) return;
+  const o = opts || {};
+  const dateVal = o.date || todayIso();
+
+  sjDraftMeta = {
+    poId: poId,
+    logKey: o.logKey || null,
+    fromNegativeLog: Boolean(o.fromNegativeLog)
+  };
+
+  document.getElementById('sjNoInput').value = generateNextSjNumber(dateVal);
+  document.getElementById('sjDateInput').value = dateVal;
+  document.getElementById('sjQtyInput').value = o.qty || 1;
+  document.getElementById('sjRecipientInput').value = '';
+  document.getElementById('sjAddressInput').value = '';
+  document.getElementById('sjDriverInput').value = '';
+  document.getElementById('sjPlateInput').value = '';
+  document.getElementById('sjNoteInput').value = o.note || '';
+
+  const alertBox = document.getElementById('sjContextAlert');
+  const alertMsg = document.getElementById('sjContextMsg');
+  if (o.logKey) {
+    alertBox.style.display = 'flex';
+    alertMsg.textContent = `Terdeteksi barang keluar (-${o.qty}) dari Finish Goods untuk PO ${allPos[poId].name}. Lengkapi data di bawah untuk menerbitkan Surat Jalan.`;
+  } else {
+    alertBox.style.display = 'flex';
+    alertMsg.textContent = `Surat Jalan untuk PO ${allPos[poId].name} akan otomatis mencatat mutasi keluar (-Qty) di log Finish Goods.`;
+  }
+
+  document.getElementById('modalCreateSj').classList.add('open');
+  setTimeout(() => document.getElementById('sjRecipientInput').focus(), 100);
+}
+
+function closeCreateSjModal() {
+  document.getElementById('modalCreateSj').classList.remove('open');
+}
+
+function saveSuratJalan() {
+  if (!isAdmin) return;
+  const poId = sjDraftMeta.poId;
+  if (!poId || !allPos[poId]) return;
+
+  const noSj      = document.getElementById('sjNoInput').value.trim();
+  const date      = document.getElementById('sjDateInput').value;
+  const qty       = parseInt(document.getElementById('sjQtyInput').value) || 0;
+  const recipient = document.getElementById('sjRecipientInput').value.trim();
+  const address   = document.getElementById('sjAddressInput').value.trim();
+  const driver    = document.getElementById('sjDriverInput').value.trim();
+  const plate     = document.getElementById('sjPlateInput').value.trim();
+  const note      = document.getElementById('sjNoteInput').value.trim();
+
+  if (!noSj)      { alert('⚠️ Nomor Surat Jalan wajib diisi!'); return; }
+  if (!date)      { alert('⚠️ Tanggal keluar wajib diisi!'); return; }
+  if (qty <= 0)   { alert('⚠️ Jumlah keluar harus lebih dari 0!'); return; }
+  if (!recipient) { alert('⚠️ Tujuan / Penerima wajib diisi!'); return; }
+
+  const sjId = genId();
+  let logKey = sjDraftMeta.logKey;
+
+  const sjData = {
+    noSj, date, qty, recipient, address, driver, plate, note,
+    logKey: logKey || null,
+    createdAt: Date.now()
+  };
+
+  if (isConfigured && posRef) {
+    setSyncStatus('connecting', 'Menerbitkan SJ…');
+    if (logKey) {
+      // Tautkan log yang sudah ada
+      posRef.child(`${poId}/logs/${logKey}/sjId`).set(sjId);
+    } else {
+      // Buat log keluar FG otomatis (-qty)
+      const logEntry = {
+        date,
+        shift: 'Full',
+        output: 0,
+        fg: -qty,
+        note: `Keluar FG · ${noSj} → ${recipient}` + (note ? ` (${note})` : ''),
+        sjId,
+        createdAt: Date.now()
+      };
+      const pushed = posRef.child(`${poId}/logs`).push(logEntry);
+      logKey = pushed.key;
+      sjData.logKey = logKey;
+    }
+    posRef.child(`${poId}/suratJalan/${sjId}`).set(sjData);
+  } else {
+    if (!allPos[poId].logs) allPos[poId].logs = {};
+    if (!allPos[poId].suratJalan) allPos[poId].suratJalan = {};
+
+    if (logKey && allPos[poId].logs[logKey]) {
+      allPos[poId].logs[logKey].sjId = sjId;
+    } else {
+      logKey = genId();
+      allPos[poId].logs[logKey] = {
+        date,
+        shift: 'Full',
+        output: 0,
+        fg: -qty,
+        note: `Keluar FG · ${noSj} → ${recipient}` + (note ? ` (${note})` : ''),
+        sjId,
+        createdAt: Date.now()
+      };
+      sjData.logKey = logKey;
+    }
+    allPos[poId].suratJalan[sjId] = sjData;
+    persistLocal();
+    renderDashboard();
+    if (currentPoId === poId) renderDetail(poId);
+  }
+
+  closeCreateSjModal();
+  showToast(`Surat Jalan ${noSj} diterbitkan`, 'success');
+  triggerAutoSync();
+
+  // Langsung tampilkan preview untuk dicetak / dikirim ke WA
+  setTimeout(() => openSjPreview(poId, sjId, sjData), 120);
+}
+
+function openSjPreview(poId, sjId, fallbackData) {
+  const po = allPos[poId];
+  if (!po) return;
+  const sj = (po.suratJalan && po.suratJalan[sjId]) || fallbackData;
+  if (!sj) { alert('Data Surat Jalan tidak ditemukan.'); return; }
+
+  previewSjCtx = { poId, sjId };
+  const tanggalFmt = sj.date ? fmtDate(new Date(sj.date + 'T00:00:00')) : '–';
+
+  document.getElementById('sjPaperContainer').innerHTML = `
+    <div class="sj-paper">
+      <div class="sj-head">
+        <div class="sj-company">
+          <h2>PT KANINDO MAKMUR JAYA 2 – GEDUNG C</h2>
+          <p>Departemen Assembly & Finish Goods</p>
+          <p>Dokumen Pengeluaran Barang Jadi (Finish Goods Outbound)</p>
+        </div>
+        <div class="sj-doc-title">
+          <div class="title">SURAT JALAN</div>
+          <div class="num">No: ${esc(sj.noSj)}</div>
+        </div>
+      </div>
+
+      <div class="sj-meta-grid">
+        <div>
+          <div class="sj-meta-row"><span>Tanggal</span><span>: ${esc(tanggalFmt)}</span></div>
+          <div class="sj-meta-row"><span>Nomor PO</span><span>: <strong>${esc(po.name)}</strong></span></div>
+          <div class="sj-meta-row"><span>Driver / Pengirim</span><span>: ${esc(sj.driver || '–')}</span></div>
+          <div class="sj-meta-row"><span>No. Kendaraan</span><span>: ${esc(sj.plate || '–')}</span></div>
+        </div>
+        <div>
+          <div class="sj-meta-row"><span>Kepada / Tujuan</span><span>: <strong>${esc(sj.recipient)}</strong></span></div>
+          <div class="sj-meta-row"><span>Alamat</span><span>: ${esc(sj.address || '–')}</span></div>
+        </div>
+      </div>
+
+      <table class="sj-table">
+        <thead>
+          <tr>
+            <th style="width:45px;text-align:center;">No</th>
+            <th>No. PO</th>
+            <th>Nama Barang / Produk</th>
+            <th style="width:110px;text-align:center;">Jumlah</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;">1</td>
+            <td><strong>${esc(po.name)}</strong></td>
+            <td>${esc(po.product || 'Produk Assembly')}</td>
+            <td style="text-align:center;"><strong>${sj.qty} Unit</strong></td>
+            <td>${esc(sj.note || 'Barang keluar dari Finish Goods')}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sj-note">
+        <strong>Catatan:</strong> Barang tersebut telah keluar dari gudang Finish Goods dalam kondisi baik dan lengkap sesuai jumlah di atas.
+      </div>
+
+      <div class="sj-signs">
+        <div class="sj-sign-box">
+          <div>Disiapkan Oleh (Admin FG),</div>
+          <div class="sj-sign-line">( .............................. )</div>
+        </div>
+        <div class="sj-sign-box">
+          <div>Pengirim / Driver,</div>
+          <div class="sj-sign-line">${sj.driver ? esc(sj.driver) : '( .............................. )'}</div>
+        </div>
+        <div class="sj-sign-box">
+          <div>Diterima Oleh,</div>
+          <div class="sj-sign-line">${esc(sj.recipient)}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modalSjPreview').classList.add('open');
+}
+
+function closeSjPreviewModal() {
+  document.getElementById('modalSjPreview').classList.remove('open');
+}
+
+function shareCurrentSjToWa() {
+  const { poId, sjId } = previewSjCtx;
+  const po = allPos[poId];
+  const sj = po && po.suratJalan && po.suratJalan[sjId];
+  if (!po || !sj) return;
+
+  const text = [
+    `*🚚 SURAT JALAN – BARANG KELUAR FG*`,
+    `*Kanindo Makmur Jaya 2 – Gedung C*`,
+    ``,
+    `No. Surat Jalan: *${sj.noSj}*`,
+    `Tanggal: ${sj.date}`,
+    `Nomor PO: *${po.name}*`,
+    `Produk: ${po.product || '–'}`,
+    `Jumlah Keluar: *${sj.qty} unit (-${sj.qty} FG)*`,
+    `Tujuan / Penerima: *${sj.recipient}*`,
+    sj.address ? `Alamat: ${sj.address}` : null,
+    (sj.driver || sj.plate) ? `Driver / Plat: ${[sj.driver, sj.plate].filter(Boolean).join(' · ')}` : null,
+    sj.note ? `Catatan: ${sj.note}` : null
+  ].filter(Boolean).join('\n');
+
+  closeSjPreviewModal();
+  openWaModal('custom', text);
+}
+
+// ── ALL SURAT JALAN MODAL (DASHBOARD) ──
+function openAllSjModal() {
+  const rows = [];
+  Object.entries(allPos).forEach(([poId, po]) => {
+    getSuratJalanList(po).forEach(sj => {
+      rows.push({ poId, po, sj });
+    });
+  });
+  rows.sort((a,b) => (b.sj.date||'').localeCompare(a.sj.date||'') || (b.sj.createdAt||0) - (a.sj.createdAt||0));
+
+  const tbody = document.getElementById('allSjBody');
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted);">Belum ada Surat Jalan yang diterbitkan.</td></tr>`;
+  } else {
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${esc(r.sj.noSj)}</strong></td>
+        <td>${esc(r.sj.date)}</td>
+        <td>${esc(r.po.name)}</td>
+        <td>${esc(r.po.product || '–')}</td>
+        <td><span class="badge badge-red">-${r.sj.qty} unit</span></td>
+        <td>${esc(r.sj.recipient)}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-primary btn-xs" onclick="closeAllSjModal(); openSjPreview('${esc(r.poId)}','${esc(r.sj.id)}')">🖨️ Lihat</button>
+          <button class="btn btn-danger btn-xs admin-only" onclick="openConfirmDeleteSj('${esc(r.poId)}','${esc(r.sj.id)}')">🗑</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+  document.getElementById('modalAllSj').classList.add('open');
+}
+function closeAllSjModal() {
+  document.getElementById('modalAllSj').classList.remove('open');
+}
+
+// ── DELETE SURAT JALAN ──
+let pendingDeleteSj = { poId: null, sjId: null };
+function openConfirmDeleteSj(poId, sjId) {
+  if (!isAdmin) return;
+  pendingDeleteSj = { poId, sjId };
+  const po = allPos[poId];
+  const sj = po && po.suratJalan && po.suratJalan[sjId];
+  document.getElementById('confirmSjMsg').textContent = sj
+    ? `Surat Jalan "${sj.noSj}" (${sj.qty} unit keluar) beserta log keluar FG terkait akan dihapus permanen.`
+    : 'Surat Jalan ini akan dihapus permanen.';
+  document.getElementById('confirmSjOkBtn').onclick = doDeleteSj;
+  document.getElementById('modalConfirmSj').classList.add('open');
+}
+function closeModalConfirmSj() {
+  document.getElementById('modalConfirmSj').classList.remove('open');
+  pendingDeleteSj = { poId: null, sjId: null };
+}
+function doDeleteSj() {
+  const { poId, sjId } = pendingDeleteSj;
+  if (!isAdmin || !poId || !sjId || !allPos[poId]) return;
+  const sj = allPos[poId].suratJalan && allPos[poId].suratJalan[sjId];
+  const linkedLogKey = sj && sj.logKey;
+
+  if (isConfigured && posRef) {
+    setSyncStatus('connecting', 'Menghapus SJ…');
+    posRef.child(`${poId}/suratJalan/${sjId}`).remove();
+    if (linkedLogKey) posRef.child(`${poId}/logs/${linkedLogKey}`).remove();
+  } else {
+    if (allPos[poId].suratJalan) delete allPos[poId].suratJalan[sjId];
+    if (linkedLogKey && allPos[poId].logs) delete allPos[poId].logs[linkedLogKey];
+    persistLocal();
+    renderDashboard();
+    if (currentPoId === poId) renderDetail(poId);
+  }
+  closeModalConfirmSj();
+  if (document.getElementById('modalAllSj').classList.contains('open')) openAllSjModal();
+  showToast('Surat Jalan dihapus', 'warn');
+  triggerAutoSync();
+}
+
+// ================================================================
+//  WHATSAPP REPORT
+// ================================================================
+let waModalMode = 'dashboard';
+let waCustomText = '';
+
+function openWaModal(mode, customText) {
+  waModalMode = mode;
+  waCustomText = customText || '';
+  document.getElementById('waPhoneInput').value = appSettings.waPhone || '';
+  document.getElementById('waScopeWrap').style.display = (mode === 'dashboard') ? 'block' : 'none';
+  refreshWaPreview();
+  document.getElementById('modalWa').classList.add('open');
+}
+
+function closeWaModal() {
+  document.getElementById('modalWa').classList.remove('open');
+}
+
+function buildDashboardWaText(scope) {
+  const nowStr = new Date().toLocaleString('id-ID', {
+    weekday:'long', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'
+  });
+  const ids = Object.keys(allPos);
+  let sumOut=0, sumKurang=0, sumFG=0, sumFGOut=0, sumFGStock=0, activeCnt=0, doneCnt=0;
+
+  const items = ids.map(id => {
+    const po = allPos[id];
+    const c = computePo(po);
+    sumOut += c.totalOut;
+    sumKurang += c.kurang;
+    sumFG += c.totalFG;
+    sumFGOut += c.totalFGOut;
+    sumFGStock += c.stokFG;
+    if (c.kurang === 0) doneCnt++; else activeCnt++;
+    return { id, po, c };
+  });
+
+  const filtered = scope === 'active' ? items.filter(x => x.c.kurang > 0) : items;
+
+  const lines = [
+    `*📦 LAPORAN PRODUKSI ASSEMBLY*`,
+    `*Kanindo Makmur Jaya 2 – Gedung C*`,
+    `📅 ${nowStr} WIB`,
+    ``,
+    `*📊 RINGKASAN KESELURUHAN*`,
+    `• Total PO: *${ids.length}* (${activeCnt} Aktif, ${doneCnt} Selesai)`,
+    `• Total Output: *${sumOut} unit*`,
+    `• Total Kekurangan: *${sumKurang} unit*`,
+    `• Total Masuk FG: *${sumFG} unit*`,
+    `• Total Keluar FG (SJ): *${sumFGOut} unit*`,
+    `• Stok FG Tersedia: *${sumFGStock} unit*`,
+    ``,
+    `*🗂️ RINCIAN PER PO*`
+  ];
+
+  if (!filtered.length) {
+    lines.push(`_(Tidak ada data PO untuk ditampilkan)_`);
+  } else {
+    filtered.forEach((item, idx) => {
+      const { po, c } = item;
+      const status = c.kurang === 0 ? '✅ SELESAI' : `⏳ Est. ~${Math.ceil(c.kurang/15)} hari kerja`;
+      lines.push(
+        `${idx+1}. *${po.name}*${po.product ? ' (' + po.product + ')' : ''}`,
+        `   Target: ${po.target} | Selesai: *${c.totalOut}* (${c.pct}%) | Kurang: *${c.kurang}*`,
+        `   Masuk FG: ${c.totalFG} | Keluar FG: ${c.totalFGOut} | Stok FG: *${c.stokFG}*`,
+        `   Status: ${status}`
+      );
+    });
+  }
+  return lines.join('\n');
+}
+
+function buildDetailWaText(poId) {
+  const po = allPos[poId];
+  if (!po) return '';
+  const c = computePo(po);
+  const nowStr = new Date().toLocaleString('id-ID', {
+    weekday:'long', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'
+  });
+
+  const lines = [
+    `*📦 REPORT PO ASSEMBLY*`,
+    `*Kanindo Makmur Jaya 2 – Gedung C*`,
+    `📅 ${nowStr} WIB`,
+    ``,
+    `PO: *${po.name}*`,
+    po.product ? `Produk: ${po.product}` : null,
+    ``,
+    `*📊 STATUS PRODUKSI*`,
+    `• Target PO: *${po.target} unit*`,
+    `• Selesai Terakit: *${c.totalOut} unit (${c.pct}%)*`,
+    `• Kekurangan: *${c.kurang} unit*`,
+    `• Masuk Finish Goods: *${c.totalFG} unit*`,
+    `• Keluar FG (Surat Jalan): *${c.totalFGOut} unit*`,
+    `• Stok Tersedia di FG: *${c.stokFG} unit*`,
+    `• Belum Masuk FG (di Assembly): *${c.belumFG} unit*`,
+    ``
+  ].filter(v => v !== null);
+
+  if (c.kurang <= 0) {
+    lines.push(`🎉 *Status: SELESAI 100%*`);
+  } else {
+    const ds = Math.ceil(c.kurang / 15);
+    const df = Math.ceil(c.kurang / 18);
+    lines.push(
+      `*🗓️ ESTIMASI SELESAI*`,
+      `• Lambat (15/hari): ${fmtShort(addWorkdays(ds))} (~${ds} hari kerja)`,
+      `• Cepat (18/hari): ${fmtShort(addWorkdays(df))} (~${df} hari kerja)`
+    );
+  }
+
+  const recentLogs = c.logs.slice(-5);
+  if (recentLogs.length) {
+    lines.push(``, `*📋 LOG TERAKHIR*`);
+    recentLogs.forEach(l => {
+      const fgTxt = l.fg < 0 ? `Keluar FG ${l.fg}` : `Masuk FG +${l.fg || 0}`;
+      lines.push(`• ${l.date} (${l.shift}): Output *${l.output || 0}*, ${fgTxt}${l.note ? ' — ' + l.note : ''}`);
+    });
+  }
+
+  if (c.sjList.length) {
+    const latestSj = c.sjList[0];
+    lines.push(``, `*🚚 SURAT JALAN TERAKHIR*`, `• ${latestSj.noSj} (${latestSj.date}): -${latestSj.qty} unit → ${latestSj.recipient}`);
+  }
+
+  return lines.join('\n');
+}
+
+function refreshWaPreview() {
+  const ta = document.getElementById('waTextPreview');
+  if (waModalMode === 'custom') {
+    ta.value = waCustomText;
+  } else if (waModalMode === 'detail' && currentPoId) {
+    ta.value = buildDetailWaText(currentPoId);
+  } else {
+    const scope = document.getElementById('waScopeSelect').value;
+    ta.value = buildDashboardWaText(scope);
+  }
+}
+
+function normalizeWaPhone(raw) {
+  let num = (raw || '').replace(/[^\d]/g, '');
+  if (!num) return '';
+  if (num.startsWith('0')) num = '62' + num.slice(1);
+  return num;
+}
+
+function persistWaPhone() {
+  const phone = document.getElementById('waPhoneInput').value.trim();
+  appSettings.waPhone = phone;
+  localStorage.setItem('asmTracker_waPhone', phone);
+  if (isAdmin && isConfigured && settingsRef) {
+    settingsRef.child('waPhone').set(phone);
+  }
+}
+
+function copyWaText() {
+  persistWaPhone();
+  const txt = document.getElementById('waTextPreview').value;
+  navigator.clipboard.writeText(txt).then(() => {
+    showToast('Laporan WhatsApp disalin ke clipboard!', 'success');
+  }).catch(() => {
+    document.getElementById('waTextPreview').select();
+    document.execCommand('copy');
+    showToast('Laporan WhatsApp disalin!', 'success');
+  });
+}
+
+function sendWaNow() {
+  persistWaPhone();
+  const txt = document.getElementById('waTextPreview').value;
+  const phone = normalizeWaPhone(document.getElementById('waPhoneInput').value);
+  const url = phone
+    ? `https://wa.me/${phone}?text=${encodeURIComponent(txt)}`
+    : `https://wa.me/?text=${encodeURIComponent(txt)}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+// ================================================================
+//  SPREADSHEET EXPORT, CLIPBOARD TSV, & GOOGLE APPS SCRIPT SYNC
+// ================================================================
+const GAS_SCRIPT_CODE = `function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    writeSheet(ss, 'Rekap_PO', data.rekapHeaders, data.rekapRows);
+    writeSheet(ss, 'Log_Harian', data.logHeaders, data.logRows);
+    writeSheet(ss, 'Surat_Jalan', data.sjHeaders, data.sjRows);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok', syncedAt: new Date().toISOString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function writeSheet(ss, name, headers, rows) {
+  var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+  sheet.clearContents();
+  var allRows = [];
+  if (headers && headers.length) allRows.push(headers);
+  if (rows && rows.length) {
+    for (var i = 0; i < rows.length; i++) {
+      allRows.push(rows[i]);
+    }
+  }
+  if (allRows.length > 0) {
+    sheet.getRange(1, 1, allRows.length, allRows[0].length).setValues(allRows);
+    sheet.getRange(1, 1, 1, allRows[0].length).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  }
+}`;
+
+function buildSpreadsheetDatasets() {
+  const rekapHeaders = [
+    'ID PO', 'Nomor/Nama PO', 'Produk', 'Tanggal Mulai', 'Target PO',
+    'Output Awal', 'Total Selesai', 'Kekurangan', 'FG Awal',
+    'Total Masuk FG', 'Total Keluar FG (SJ)', 'Stok FG Tersedia',
+    'Belum Masuk FG', 'Progress (%)', 'Status'
+  ];
+  const rekapRows = [];
+
+  const logHeaders = [
+    'Nomor/Nama PO', 'Produk', 'Tanggal', 'Shift', 'Output',
+    'Mutasi FG (+Masuk/-Keluar)', 'Kumulatif Output', 'Stok FG',
+    'No. Surat Jalan', 'Catatan'
+  ];
+  const logRows = [];
+
+  const sjHeaders = [
+    'No. Surat Jalan', 'Tanggal Keluar', 'Nomor/Nama PO', 'Produk',
+    'Qty Keluar FG', 'Tujuan / Penerima', 'Alamat', 'Driver', 'No. Plat', 'Catatan'
+  ];
+  const sjRows = [];
+
+  Object.entries(allPos).forEach(([poId, po]) => {
+    const c = computePo(po);
+    const status = c.kurang === 0 ? 'SELESAI' : (c.pct < 30 ? 'AWAL' : 'AKTIF');
+    rekapRows.push([
+      poId, po.name || '', po.product || '', po.startDate || '', po.target || 0,
+      po.baseOutput || 0, c.totalOut, c.kurang, po.baseFG || 0,
+      c.totalFG, c.totalFGOut, c.stokFG, c.belumFG, c.pct, status
+    ]);
+
+    let cumOut = po.baseOutput || 0;
+    let cumFgStock = po.baseFG || 0;
+    c.logs.forEach(l => {
+      cumOut += (l.output || 0);
+      cumFgStock += (l.fg || 0);
+      const sj = l.sjId && po.suratJalan && po.suratJalan[l.sjId];
+      logRows.push([
+        po.name || '', po.product || '', l.date || '', l.shift || '',
+        l.output || 0, l.fg || 0, cumOut, cumFgStock,
+        sj ? sj.noSj : '', l.note || ''
+      ]);
+    });
+
+    c.sjList.forEach(sj => {
+      sjRows.push([
+        sj.noSj || '', sj.date || '', po.name || '', po.product || '',
+        sj.qty || 0, sj.recipient || '', sj.address || '',
+        sj.driver || '', sj.plate || '', sj.note || ''
+      ]);
+    });
+  });
+
+  return { rekapHeaders, rekapRows, logHeaders, logRows, sjHeaders, sjRows };
+}
+
+function openSpreadsheetModal() {
+  document.getElementById('gsheetUrlInput').value = appSettings.gsheetUrl || '';
+  document.getElementById('gsheetAutoSync').checked = Boolean(appSettings.autoSync);
+  document.getElementById('gasCodePreview').textContent = GAS_SCRIPT_CODE;
+  document.getElementById('modalSpreadsheet').classList.add('open');
+}
+function closeSpreadsheetModal() {
+  document.getElementById('modalSpreadsheet').classList.remove('open');
+}
+
+function toggleGasGuide() {
+  const el = document.getElementById('gasGuideWrap');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function copyGasCode() {
+  navigator.clipboard.writeText(GAS_SCRIPT_CODE).then(() => {
+    showToast('Kode Google Apps Script disalin!', 'success');
+  });
+}
+
+function toTSV(headers, rows) {
+  const clean = v => String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' ');
+  return [headers.map(clean).join('\t')]
+    .concat(rows.map(r => r.map(clean).join('\t')))
+    .join('\n');
+}
+
+function copySpreadsheetTSV(which) {
+  const ds = buildSpreadsheetDatasets();
+  let tsv = '';
+  if (which === 'po') {
+    tsv = toTSV(ds.rekapHeaders, ds.rekapRows);
+  } else if (which === 'logs') {
+    tsv = toTSV(ds.logHeaders, ds.logRows);
+  } else if (which === 'sj') {
+    tsv = toTSV(ds.sjHeaders, ds.sjRows);
+  } else {
+    tsv = [
+      '=== REKAP PURCHASE ORDER ===',
+      toTSV(ds.rekapHeaders, ds.rekapRows),
+      '',
+      '=== LOG OUTPUT HARIAN & MUTASI FG ===',
+      toTSV(ds.logHeaders, ds.logRows),
+      '',
+      '=== SURAT JALAN (BARANG KELUAR FG) ===',
+      toTSV(ds.sjHeaders, ds.sjRows)
+    ].join('\n');
+  }
+
+  navigator.clipboard.writeText(tsv).then(() => {
+    showToast('Data tersalin! Silakan Paste (Ctrl+V) di Google Sheets / Excel.', 'success');
+  }).catch(() => {
+    showToast('Gagal menyalin otomatis. Gunakan tombol Download Excel/CSV.', 'warn');
+  });
+}
+
+function toCSV(headers, rows) {
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  return '\uFEFF' + [headers.map(q).join(',')]
+    .concat(rows.map(r => r.map(q).join(',')))
+    .join('\r\n');
+}
+
+function triggerDownload(filename, mime, content) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function downloadCsv(which) {
+  const ds = buildSpreadsheetDatasets();
+  const stamp = todayIso();
+  if (which === 'po') {
+    triggerDownload(`rekap-po-${stamp}.csv`, 'text/csv;charset=utf-8;', toCSV(ds.rekapHeaders, ds.rekapRows));
+  } else if (which === 'logs') {
+    triggerDownload(`log-harian-${stamp}.csv`, 'text/csv;charset=utf-8;', toCSV(ds.logHeaders, ds.logRows));
+  } else {
+    triggerDownload(`surat-jalan-${stamp}.csv`, 'text/csv;charset=utf-8;', toCSV(ds.sjHeaders, ds.sjRows));
+  }
+  showToast('File CSV berhasil diunduh', 'success');
+}
+
+function xmlEsc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function buildXmlWorksheet(name, headers, rows) {
+  const makeRow = (arr, isHeader) =>
+    '<Row>' + arr.map(cell => {
+      const isNum = !isHeader && typeof cell === 'number' && !isNaN(cell);
+      const type = isNum ? 'Number' : 'String';
+      const style = isHeader ? ' ss:StyleID="hdr"' : '';
+      return `<Cell${style}><Data ss:Type="${type}">${xmlEsc(cell)}</Data></Cell>`;
+    }).join('') + '</Row>';
+
+  const body = [makeRow(headers, true)]
+    .concat(rows.map(r => makeRow(r, false)))
+    .join('');
+
+  return `<Worksheet ss:Name="${xmlEsc(name)}"><Table>${body}</Table></Worksheet>`;
+}
+
+function downloadExcelXml() {
+  const ds = buildSpreadsheetDatasets();
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="hdr"><Font ss:Bold="1"/><Interior ss:Color="#DBEAFE" ss:Pattern="Solid"/></Style>
+ </Styles>
+ ${buildXmlWorksheet('Rekap_PO', ds.rekapHeaders, ds.rekapRows)}
+ ${buildXmlWorksheet('Log_Harian', ds.logHeaders, ds.logRows)}
+ ${buildXmlWorksheet('Surat_Jalan', ds.sjHeaders, ds.sjRows)}
+</Workbook>`;
+
+  triggerDownload(`assembly-tracker-${todayIso()}.xls`, 'application/vnd.ms-excel;charset=utf-8;', xml);
+  showToast('File Excel (.xls) multi-sheet diunduh', 'success');
+}
+
+function saveGsheetSettings() {
+  if (!isAdmin) return;
+  const url = document.getElementById('gsheetUrlInput').value.trim();
+  const auto = document.getElementById('gsheetAutoSync').checked;
+  appSettings.gsheetUrl = url;
+  appSettings.autoSync = auto;
+  localStorage.setItem('asmTracker_gsheetUrl', url);
+  localStorage.setItem('asmTracker_gsheetAutoSync', String(auto));
+
+  if (isConfigured && settingsRef) {
+    settingsRef.update({ gsheetUrl: url, autoSync: auto });
+  }
+  showToast('Pengaturan Google Sheets disimpan', 'success');
+}
+
+async function syncToGoogleSheets(isAuto) {
+  const inputEl = document.getElementById('gsheetUrlInput');
+  const url = (inputEl && inputEl.value.trim()) || appSettings.gsheetUrl;
+  const statusEl = document.getElementById('gsheetStatusText');
+
+  if (!url) {
+    if (!isAuto) showToast('Masukkan URL Web App Google Apps Script terlebih dahulu!', 'warn');
+    return;
+  }
+
+  const payload = {
+    ...buildSpreadsheetDatasets(),
+    syncedAt: new Date().toISOString()
+  };
+
+  if (statusEl) statusEl.textContent = '⏳ Menyinkronkan ke Google Sheets…';
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      const timeStr = new Date().toLocaleTimeString('id-ID');
+      if (statusEl) statusEl.textContent = `✅ Tersinkron ke Google Sheets pada ${timeStr}`;
+      if (!isAuto) showToast('Semua data berhasil disinkronkan ke Google Sheets!', 'success');
+      return;
+    }
+    throw new Error('HTTP ' + res.status);
+  } catch (err) {
+    // Fallback mode no-cors untuk Apps Script redirect jika CORS memblokir respons
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const timeStr = new Date().toLocaleTimeString('id-ID');
+      if (statusEl) statusEl.textContent = `✅ Permintaan sync dikirim ke Google Sheets pada ${timeStr}`;
+      if (!isAuto) showToast('Data dikirim ke Google Sheets!', 'success');
+    } catch (err2) {
+      if (statusEl) statusEl.textContent = '❌ Gagal sync: ' + err2.message;
+      if (!isAuto) showToast('Gagal menghubungi Google Sheets: ' + err2.message, 'error');
+    }
+  }
 }
 
 // ================================================================
